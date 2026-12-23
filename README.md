@@ -70,3 +70,9 @@ java Main
 Inheritance made the code shorter. Brand, year and displayInfo are written only
 once in Vehicle, and all subclasses get them. Because Vehicle is abstract, every
 subclass has to write startEngine and stopEngine, so I can't forget them.
+
+Overriding helped to make each vehicle different. In Main I just call
+v.startEngine() in a loop, and every vehicle starts in its own way. The hard part
+for me was the difference between protected and default, and also when I need
+super. Git was also new for me this time: branches, merge, and the difference
+between .gitignore and .gitkeep.
