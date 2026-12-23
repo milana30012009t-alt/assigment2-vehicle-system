@@ -1,5 +1,5 @@
 public class ElectricCar extends Car {
-    private int batteryCapacity; // in kWh
+    private int batteryCapacity;
 
     public ElectricCar(String brand, int year, int doors, int batteryCapacity) {
         super(brand, year, doors, "Electric");
@@ -18,7 +18,7 @@ public class ElectricCar extends Car {
 
     @Override
     public void displayInfo() {
-        super.displayInfo(); // Car's displayInfo, which also calls Vehicle's
+        super.displayInfo();
         System.out.println("Battery: " + batteryCapacity + " kWh");
     }
 

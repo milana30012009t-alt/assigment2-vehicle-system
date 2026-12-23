@@ -7,7 +7,7 @@ public abstract class Vehicle {
     public Vehicle(String brand, int year) {
         this.brand = brand;
         this.year = year;
-        this.driver = null; // no driver at the start
+        this.driver = null;
     }
 
     public abstract void startEngine();

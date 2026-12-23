@@ -1,5 +1,5 @@
 public class Truck extends Vehicle {
-    private double capacity; // in tons
+    private double capacity;
     private int numAxles;
 
     public Truck(String brand, int year, double capacity, int numAxles) {
