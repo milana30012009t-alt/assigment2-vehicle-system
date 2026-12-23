@@ -3,7 +3,7 @@ public class Main {
         Car car = new Car("Toyota", 2020, 4, "Petrol");
         Motorcycle moto = new Motorcycle("Yamaha", 2019, false);
         Truck truck = new Truck("Volvo", 2018, 12.5, 3);
-        ElectricCar tesla = new ElectricCar("Tesla", 2023, 4, 75);
+        Car honda = new Car("Honda", 2022, 4, "Hybrid");
 
         Driver aigerim = new Driver("Aigerim", "KZ-12345");
         Driver timur = new Driver("Timur", "KZ-67890");
@@ -12,7 +12,7 @@ public class Main {
         moto.setDriver(aigerim);
         truck.setDriver(timur);
 
-        Vehicle[] vehicles = {car, moto, truck, tesla};
+        Vehicle[] vehicles = {car, moto, truck, honda};
 
         System.out.println("=== Vehicles ===");
         for (Vehicle v : vehicles) {

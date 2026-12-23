@@ -8,7 +8,7 @@ The program works with different vehicles and their drivers. Every vehicle can
 start and stop its engine in its own way and show its info. Drivers can be
 assigned to vehicles, and one driver can have more than one vehicle.
 
-Classes: Vehicle, Car, Motorcycle, Truck, ElectricCar, Driver, Main.
+Classes: Vehicle, Car, Motorcycle, Truck, Driver, Main.
 
 What was used:
 - inheritance (Car, Motorcycle, Truck extend Vehicle)
@@ -17,11 +17,8 @@ What was used:
 - super (subclasses call super(brand, year) in the constructor)
 - composition and aggregation (Vehicle has a Driver, one Driver has two vehicles)
 - array of objects (Vehicle[] with different vehicle types)
-- multi-level inheritance (ElectricCar extends Car, Car extends Vehicle)
 
 ## B. Class Hierarchy
-
-![UML diagram](docs/uml-diagram.png)
 
 ### Vehicle
 This is the abstract superclass.
@@ -36,12 +33,11 @@ This is the abstract superclass.
 - Car: doors, fuelType
 - Motorcycle: hasSidecar
 - Truck: capacity, numAxles
-- ElectricCar: batteryCapacity. It extends Car, so Car is the direct superclass and Vehicle is the indirect one
 
-All of them call super(...) in the constructor, so brand and year are set in Vehicle.
+All of them call super(brand, year) in the constructor, so brand and year are set in Vehicle.
 
 ### Overridden methods
-- startEngine() and stopEngine(): each vehicle does it differently (Car with a key, Motorcycle with a button, Truck with a diesel engine, ElectricCar silently)
+- startEngine() and stopEngine(): each vehicle does it differently (Car with a key, Motorcycle with a button, Truck with a diesel engine)
 - displayInfo(): first calls super.displayInfo() for brand and year, then prints its own fields
 
 ### Driver
@@ -49,6 +45,7 @@ All of them call super(...) in the constructor, so brand and year are set in Veh
 - Method: displayDriverInfo()
 - Composition: Vehicle has a Driver field
 - Aggregation: the same driver (Aigerim) is used for the Toyota and the Yamaha
+- The Honda has no driver, so the program prints "No driver assigned" instead of crashing
 
 ### Access modifiers
 - private: fields that only the class itself can use
@@ -73,9 +70,3 @@ java Main
 Inheritance made the code shorter. Brand, year and displayInfo are written only
 once in Vehicle, and all subclasses get them. Because Vehicle is abstract, every
 subclass has to write startEngine and stopEngine, so I can't forget them.
-
-Overriding helped to make each vehicle different. In Main I just call
-v.startEngine() in a loop, and every vehicle starts in its own way. The hard part
-for me was the difference between protected and default, and also when I need
-super. Git was also new for me this time: branches, merge, and the difference
-between .gitignore and .gitkeep.
